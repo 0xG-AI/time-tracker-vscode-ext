@@ -1,0 +1,127 @@
+{
+  "name": "time-tracker",
+  "displayName": "Time Tracker",
+  "description": "Tracks the time user spends on specific windows and projects in VS Code.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "timeTracker.showReport",
+        "title": "Time Tracker: Show Report"
+      },
+      {
+        "command": "timeTracker.toggleTracking",
+        "title": "Time Tracker: Toggle Tracking"
+      },
+      {
+        "command": "timeTracker.refreshReport",
+        "title": "Time Tracker: Refresh Report",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "timeTracker.showDashboard",
+        "title": "Time Tracker: Show Stats Dashboard"
+      },
+      {
+        "command": "timeTracker.expandAll",
+        "title": "Time Tracker: Expand All",
+        "icon": "$(expand-all)"
+      },
+      {
+        "command": "timeTracker.collapseAll",
+        "title": "Time Tracker: Collapse All",
+        "icon": "$(collapse-all)"
+      },
+      {
+        "command": "timeTracker.exportCsv",
+        "title": "Time Tracker: Export Report as CSV",
+        "icon": "$(export)"
+      }
+    ],
+    "configuration": {
+      "title": "Time Tracker",
+      "properties": {
+        "timeTracker.trackInterval": {
+          "type": "number",
+          "default": 60,
+          "description": "Interval in seconds to update time tracking."
+        }
+      }
+    },
+    "views": {
+      "timeTracker": [
+        {
+          "id": "timeTracker.reportView",
+          "name": "Time Reports",
+          "contextualTitle": "Time Tracker Reports"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "timeTracker",
+          "title": "Time Tracker",
+          "icon": "$(clock)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "timeTracker.refreshReport",
+          "when": "view == timeTracker.reportView",
+          "group": "navigation",
+          "icon": "$(refresh)"
+        },
+        {
+          "command": "timeTracker.expandAll",
+          "when": "view == timeTracker.reportView",
+          "group": "navigation",
+          "icon": "$(expand-all)"
+        },
+        {
+          "command": "timeTracker.collapseAll",
+          "when": "view == timeTracker.reportView",
+          "group": "navigation",
+          "icon": "$(collapse-all)"
+        },
+        {
+          "command": "timeTracker.exportCsv",
+          "when": "view == timeTracker.reportView",
+          "group": "navigation",
+          "icon": "$(save)"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "time-tracking",
+    "productivity"
+  ],
+  "author": "AI Coding Agent",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.2.2",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.0.0"
+  }
+}
