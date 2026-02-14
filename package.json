@@ -2,7 +2,7 @@
   "name": "time-tracker",
   "displayName": "Time Tracker",
   "description": "Tracks the time user spends on specific windows and projects in VS Code.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -33,19 +33,29 @@
         "title": "Time Tracker: Show Stats Dashboard"
       },
       {
-        "command": "timeTracker.expandAll",
-        "title": "Time Tracker: Expand All",
-        "icon": "$(expand-all)"
-      },
-      {
         "command": "timeTracker.collapseAll",
         "title": "Time Tracker: Collapse All",
         "icon": "$(collapse-all)"
       },
       {
-        "command": "timeTracker.exportCsv",
-        "title": "Time Tracker: Export Report as CSV",
+        "command": "timeTracker.toggleFileView",
+        "title": "Time Tracker: Toggle File View as Tree/List",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "timeTracker.exportActiveProjectCsv",
+        "title": "Time Tracker: Export Active Project as CSV",
         "icon": "$(export)"
+      },
+      {
+        "command": "timeTracker.exportAllProjectsCsv",
+        "title": "Time Tracker: Export All Projects as CSV",
+        "icon": "$(export)"
+      },
+      {
+        "command": "timeTracker.openProject",
+        "title": "Open Project in New Window",
+        "icon": "$(folder-opened)"
       }
     ],
     "configuration": {
@@ -61,9 +71,19 @@
     "views": {
       "timeTracker": [
         {
-          "id": "timeTracker.reportView",
-          "name": "Time Reports",
-          "contextualTitle": "Time Tracker Reports"
+          "id": "timeTracker.activeReportView",
+          "name": "Active Project Report",
+          "contextualTitle": "Time Tracker Active Report"
+        },
+        {
+          "id": "timeTracker.allProjectsView",
+          "name": "All Projects Reports",
+          "contextualTitle": "Time Tracker All Reports"
+        },
+        {
+          "id": "timeTracker.languageReportView",
+          "name": "Language Reports",
+          "contextualTitle": "Time Tracker Language Reports"
         }
       ]
     },
@@ -80,27 +100,46 @@
       "view/title": [
         {
           "command": "timeTracker.refreshReport",
-          "when": "view == timeTracker.reportView",
+          "when": "view == timeTracker.activeReportView || view == timeTracker.allProjectsView",
           "group": "navigation",
           "icon": "$(refresh)"
         },
         {
-          "command": "timeTracker.expandAll",
-          "when": "view == timeTracker.reportView",
-          "group": "navigation",
-          "icon": "$(expand-all)"
-        },
-        {
           "command": "timeTracker.collapseAll",
-          "when": "view == timeTracker.reportView",
+          "when": "view == timeTracker.activeReportView || view == timeTracker.allProjectsView",
           "group": "navigation",
           "icon": "$(collapse-all)"
         },
         {
-          "command": "timeTracker.exportCsv",
-          "when": "view == timeTracker.reportView",
+          "command": "timeTracker.toggleFileView",
+          "when": "(view == timeTracker.activeReportView || view == timeTracker.allProjectsView) && !timeTracker.useFileTreeView",
+          "group": "navigation",
+          "icon": "$(list-tree)"
+        },
+        {
+          "command": "timeTracker.toggleFileView",
+          "when": "(view == timeTracker.activeReportView || view == timeTracker.allProjectsView) && timeTracker.useFileTreeView",
+          "group": "navigation",
+          "icon": "$(list-flat)"
+        },
+        {
+          "command": "timeTracker.exportActiveProjectCsv",
+          "when": "view == timeTracker.activeReportView",
           "group": "navigation",
           "icon": "$(save)"
+        },
+        {
+          "command": "timeTracker.exportAllProjectsCsv",
+          "when": "view == timeTracker.allProjectsView",
+          "group": "navigation",
+          "icon": "$(save)"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "timeTracker.openProject",
+          "when": "view == timeTracker.allProjectsView && viewItem == projectItem",
+          "group": "navigation"
         }
       ]
     }
